@@ -5,6 +5,8 @@ import {
 } from 'recharts';
 import './index.css';
 
+const COINGECKO_API = 'https://api.coingecko.com/api/v3';
+
 function App() {
   const [cryptoList, setCryptoList] = useState([]);
   const [chartData, setChartData] = useState([]);
@@ -17,7 +19,7 @@ function App() {
     const loadInitialData = async () => {
       try {
         setError(null);
-        const listRes = await fetch('/api/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=false');
+        const listRes = await fetch(`${COINGECKO_API}/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=12&page=1&sparkline=false`);
         if (!listRes.ok) throw new Error('Falha ao carregar dados');
         const listData = await listRes.json();
         setCryptoList(listData);
@@ -36,7 +38,7 @@ function App() {
 
   const fetchChartData = async (coinId) => {
     try {
-      const res = await fetch(`/api/coins/${coinId}/market_chart?vs_currency=usd&days=7`);
+      const res = await fetch(`${COINGECKO_API}/coins/${coinId}/market_chart?vs_currency=usd&days=7`);
       const data = await res.json();
 
       if (!res.ok) {
